@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogStream 50K — Zero-Jank Virtualized Terminal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Title Bar -->
+    <header class="title-bar">
+      <div class="title-left">
+        <span class="badge">TASK_04</span>
+        <h1>LOGSTREAM_50K.JS</h1>
+      </div>
+      <div class="stream-controls">
+        <span class="status-pill live" id="stream-status">LIVE · 25/s</span>
+        <button type="button" class="btn btn-yellow" id="pause-btn">Pause Stream</button>
+      </div>
+    </header>
+
+    <!-- Live Telemetry & Stats Bar -->
+    <section class="stats-bar" aria-label="Log stream statistics">
+      <div class="stat">
+        <span class="stat-label">TOTAL LOGS</span>
+        <strong id="stat-total">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">FILTERED</span>
+        <strong id="stat-filtered">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">ACTIVE .log-row NODES</span>
+        <strong id="stat-dom">0 / 60</strong>
+      </div>
+      <div class="stat sparkline-wrap">
+        <span class="stat-label">ERROR RATE (LIVE)</span>
+        <canvas id="sparkline" width="160" height="28" aria-label="Error rate sparkline"></canvas>
+      </div>
+    </section>
+
+    <!-- Filter & Search Toolbar -->
+    <section class="toolbar" aria-label="Log filters and search">
+      <div class="level-filters" role="group" aria-label="Filter by log level">
+        <button type="button" class="filter-btn active" data-level="ALL">ALL</button>
+        <button type="button" class="filter-btn info" data-level="INFO">INFO</button>
+        <button type="button" class="filter-btn warn" data-level="WARN">WARN</button>
+        <button type="button" class="filter-btn error" data-level="ERROR">ERROR</button>
+        <button type="button" class="filter-btn debug" data-level="DEBUG">DEBUG</button>
+      </div>
+
+      <div class="search-controls">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search logs (keyword or regex)..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <label class="regex-toggle" title="Toggle Regular Expression mode">
+          <input type="checkbox" id="regex-toggle" />
+          <span>.*</span>
+        </label>
+        <span class="match-count" id="match-count">0 matches</span>
+        <button type="button" class="btn btn-sm" id="prev-match-btn" title="Previous Match">▲ Prev</button>
+        <button type="button" class="btn btn-sm" id="next-match-btn" title="Next Match">▼ Next</button>
+      </div>
+    </section>
+
+    <output id="search-error" class="search-error" hidden aria-live="polite"></output>
+
+    <!-- Virtualized Terminal Viewport -->
+    <section class="terminal-wrap" aria-label="Virtualized log output">
+      <div class="viewport" id="viewport" tabindex="0">
+        <div class="spacer" id="spacer">
+          <div class="rows-layer" id="rows-layer"></div>
+        </div>
+      </div>
+
+      <button type="button" class="jump-latest-btn" id="jump-latest-btn" hidden>
+        ↓ Jump to Latest
+      </button>
+    </section>
+
+    <footer class="footer-bar">
+      <span>Fixed DOM Pool: <strong>60 nodes max</strong> · Row height: <strong>28px</strong></span>
+      <span id="autoscroll-indicator">AUTO-SCROLL: ON</span>
+    </footer>
+  </main>
+
+  <script src="generator.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
